@@ -25,6 +25,7 @@ mise:
 	@if ! type mise > /dev/null 2>&1; then \
 		make delete; \
 		curl https://mise.run | sh; \
+		export PATH="${PATH}:${HOME}/.local/bin" \
 		if mise version 2>&1 | grep -iq glibc; then \
 			export MISE_INSTALL_MUSL=1 \
 			curl https://mise.run | sh; \

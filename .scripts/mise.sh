@@ -37,6 +37,7 @@ if [ ! "$(type -t mise)" == "" ] && [ "$(type -t pi)" == "file" ]; then
         --allow-read ~/.gitconfig \
         --allow-read ~/.cargo \
         --allow-write ~/.cache \
+        --allow-write ~/.m2 \
         --allow-write ~/.rustup \
         --allow-write ~/.cargo \
         --allow-write ~/.npm \

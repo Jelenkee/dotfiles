@@ -212,7 +212,8 @@ function setupTools(pi: ExtensionAPI) {
       }
     });
   }
-  for (const readonly of [false, true]) {
+  // subagents disabled
+  for (const readonly of [/*false, true*/]) {
     const name = readonly ? "readonly_subagent" : "subagent";
     const label = readonly ? "Readonly subagent" : "Subagent";
     const description = readonly ? "Run an independent, non-interactive subagent in a fresh session (no memory of this conversation) and return a short summary of its findings. Intended for read-only exploration and analysis; it is instructed not to modify files." : "Run an independent, non-interactive subagent in a fresh session (no memory of this conversation) that can read and modify files, and return a short summary of what it did.";
@@ -409,17 +410,7 @@ function setupEvents(pi: ExtensionAPI) {
     if (gitIgnore) {
       return "Not allowed to access gitignored files/folders";
     }
-    if (!isInCwdOrTmp(cwd, path)) {
-      return `Not allowed to access files outside of cwd (${cwd}) or /tmp`;
-    }
 
-  }
-
-  function isInCwdOrTmp(cwd: string, path: string): boolean {
-    const absolutePath = resolve(cwd, path);
-    cwd = resolve(cwd);
-    const relativ = relative(cwd, absolutePath);
-    return absolutePath.startsWith("/tmp") || (!relativ || !relativ.startsWith("..") && !isAbsolute(relativ));
   }
 
   async function isGitIgnore(cwd: string, path: string, signal: AbortSignal | undefined): Promise<boolean> {

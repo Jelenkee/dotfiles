@@ -7,7 +7,7 @@ done
 unset e
 
 # path decoration
-for p in "$HOME/.local/bin" "$HOME/.cargo/bin" "$HOME/.deno/bin"; do
+for p in "$HOME/.local/bin" "$HOME/bin" "$HOME/.cargo/bin" "$HOME/.deno/bin"; do
     if ! echo "$PATH" | grep -q -F "$p"; then
         PATH="${p}:${PATH}"
     fi
