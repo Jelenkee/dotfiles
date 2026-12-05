@@ -35,6 +35,9 @@ up() {
     elif [ ! "$(type -t apt)" == "" ]; then
         sudo apt update && sudo apt upgrade -y
         sudo apt autoremove -y
+    elif [ ! "$(type -t dnf)" == "" ]; then
+        sudo dnf upgrade -y
+        sudo dnf autoremove -y
     else
         echo "System not supported"
     fi
@@ -137,6 +140,9 @@ erase() {
     elif [ ! "$(type -t apt)" == "" ]; then
         sudo apt autoremove
         sudo apt clean
+    elif [ ! "$(type -t dnf)" == "" ]; then
+        sudo dnf autoremove
+        sudo dnf clean all
     fi
     if [ ! "$(type -t yay)" == "" ]; then
         echo Y | yay -Sc
